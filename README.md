@@ -5,7 +5,7 @@ Drizzle ORMとNuxtを使用してMySQLと連携するWeb APIを作成し、JavaS
 ```bash
 npm install
 ```
-`.env`ファイルを作成し、MySQLへの接続文字列とWijmoのライセンスキーを追加します（ライセンスキーを設定しない場合は、トライアル版を示すメッセージが表示されます。）。
+`.env`ファイルを作成し、MySQLへの接続文字列とWijmoのライセンスキーを追加します（ライセンスキーを設定しない場合は、トライアル版を示すメッセージが表示されます）。
 ```bash
 DATABASE_URL="mysql://user:password@localhost:3306/db_name"
 NUXT_PUBLIC_WIJMO_LICENSE_KEY="ここにWijmoのライセンスキーを設定します"
