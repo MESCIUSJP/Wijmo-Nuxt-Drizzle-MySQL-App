@@ -41,13 +41,30 @@ async function saveChanges() {
   const view = cv.value
   const url = '/api/orderdata'
 
+  // orderdateをISO 文字列へ正規化する
+  const normalizeOrderdate = (v: any): string => {
+    if (v instanceof Date) return v.toISOString()
+
+    if (typeof v === 'string') {
+      const s = v.trim()
+      const normalized = s.replace(/\//g, '-')
+      const d = new Date(normalized)
+      if (!isNaN(d.getTime())) return d.toISOString()
+    }
+
+    const d = new Date(v)
+    if (!isNaN(d.getTime())) return d.toISOString()
+
+    throw new Error('受注日が未入力、または日付形式が不正です。')
+  }
+
   // 追加
   await Promise.all(
     view.itemsAdded.map((x: any) =>
       fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...x, orderdate: x.orderdate.toISOString() }),
+        body: JSON.stringify({ ...x, orderdate: normalizeOrderdate(x.orderdate) }),
       })
     )
   )
@@ -58,7 +75,7 @@ async function saveChanges() {
       fetch(`${url}/${x.id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...x, orderdate: x.orderdate.toISOString() }),
+        body: JSON.stringify({ ...x, orderdate: normalizeOrderdate(x.orderdate) }),
       })
     )
   )
