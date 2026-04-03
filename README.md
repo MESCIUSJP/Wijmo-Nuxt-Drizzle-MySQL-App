@@ -1,75 +1,20 @@
-# Nuxt Minimal Starter
+Drizzle ORMとNuxtを使用してMySQLと連携するWeb APIを作成し、JavaScript UIライブラリ「Wijmo（ウィジモ）」のデータグリッドコントロール「FlexGrid（フレックスグリッド）」と連携してデータの生成（Create）、読込（Read）、更新（Update）、削除（Delete）を行うCRUDアプリケーションのサンプルです。
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
-
-## Setup
-
-Make sure to install dependencies:
-
+## 実行方法
+以下のコマンドで必要なパッケージをインストールします。
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
 ```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
+`.env`ファイルを作成し、MySQLへの接続文字列とWijmoのライセンスキーを追加します（ライセンスキーを設定しない場合は、トライアル版を示すメッセージが表示されます。）。
 ```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+DATABASE_URL="mysql://user:password@localhost:3306/db_name"
+NUXT_PUBLIC_WIJMO_LICENSE_KEY="ここにWijmoのライセンスキーを設定します"
 ```
-
-## Production
-
-Build the application for production:
-
+以下のコマンドを実行し、MySQLにorder_dataテーブルを作成します。
 ```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+npx drizzle-kit push   
 ```
-
-Locally preview production build:
-
+以下のコマンドを実行し、アプリケーションを起動します。
 ```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
+npx run dev
 ```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
